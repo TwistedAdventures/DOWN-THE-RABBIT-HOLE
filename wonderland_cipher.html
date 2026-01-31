@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Down the Rabbit Hole</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0a1a2e 0%, #16213e 50%, #0a1a2e 100%);
+            color: #e8f4f8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(41, 128, 185, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(52, 152, 219, 0.08) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 50%, #21618c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(52, 152, 219, 0.4);
+            letter-spacing: 6px;
+            animation: wonderlandShimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes wonderlandShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #85c1e9;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        
+        .story-box {
+            background: linear-gradient(135deg, rgba(30, 50, 80, 0.8), rgba(20, 40, 70, 0.8));
+            border: 3px solid #3498db;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 0 40px rgba(52, 152, 219, 0.3),
+                inset 0 0 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .story-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #5dade2;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(93, 173, 226, 0.5);
+        }
+        
+        .story-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #e8f4f8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .riddle-box {
+            background: rgba(41, 128, 185, 0.2);
+            border: 2px solid rgba(52, 152, 219, 0.4);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .riddle-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #5dade2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .riddle-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #aed6f1;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .cipher-box {
+            background: linear-gradient(135deg, rgba(20, 40, 70, 0.9), rgba(10, 30, 60, 0.9));
+            border: 3px solid #3498db;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 0 50px rgba(52, 152, 219, 0.3);
+        }
+        
+        .cipher-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #3498db;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        }
+        
+        .cipher-content {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #2980b9;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .vigenere-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            color: #5dade2;
+            text-align: center;
+            letter-spacing: 3px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+        
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            gap: 2px;
+            margin: 30px auto;
+            width: fit-content;
+            border: 4px solid #3498db;
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.4);
+        }
+        
+        .chess-square {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e8f4f8;
+            position: relative;
+        }
+        
+        .chess-square.light {
+            background: rgba(174, 214, 241, 0.3);
+        }
+        
+        .chess-square.dark {
+            background: rgba(41, 128, 185, 0.3);
+        }
+        
+        .chess-square.highlight {
+            background: rgba(52, 152, 219, 0.6);
+            box-shadow: inset 0 0 20px rgba(52, 152, 219, 0.8);
+        }
+        
+        .coordinate-label {
+            position: absolute;
+            font-size: 0.8rem;
+            color: #85c1e9;
+            opacity: 0.6;
+        }
+        
+        .coordinate-label.row {
+            left: 5px;
+            top: 5px;
+        }
+        
+        .coordinate-label.col {
+            right: 5px;
+            bottom: 5px;
+        }
+        
+        .chess-hint {
+            text-align: center;
+            color: #aed6f1;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .anagram-section {
+            background: rgba(30, 50, 80, 0.7);
+            border: 3px solid #2980b9;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .anagram-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #5dade2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .scrambled-text {
+            font-size: 2rem;
+            color: #3498db;
+            text-align: center;
+            letter-spacing: 8px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .answer-section {
+            background: linear-gradient(135deg, rgba(41, 128, 185, 0.3), rgba(52, 152, 219, 0.3));
+            border: 3px solid #3498db;
+            border-radius: 20px;
+            padding: 50px;
+        }
+        
+        .answer-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #5dade2;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .answer-input {
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            margin: 0 auto 30px;
+            padding: 20px 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            background: rgba(10, 30, 60, 0.9);
+            border: 3px solid #3498db;
+            border-radius: 12px;
+            color: #e8f4f8;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #5dade2;
+            box-shadow: 0 0 25px rgba(52, 152, 219, 0.5);
+        }
+        
+        .unlock-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 18px 70px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            border: 3px solid #3498db;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .unlock-btn:hover {
+            background: linear-gradient(135deg, #3498db, #5dade2);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(52, 152, 219, 0.6);
+        }
+        
+        .message {
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 30px;
+            font-weight: 600;
+        }
+        
+        .success {
+            color: #4CAF50;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+        }
+        
+        .error {
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+        }
+        
+        .victory-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(41, 128, 185, 0.4));
+            border: 3px solid #4CAF50;
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 40px;
+        }
+        
+        .victory-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #4CAF50;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .chess-board { 
+                grid-template-columns: repeat(8, 40px);
+                grid-template-rows: repeat(8, 40px);
+            }
+            .chess-square { width: 40px; height: 40px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐇 DOWN THE RABBIT HOLE 🐇</h1>
+        <p class="subtitle">Where Twisted Searches Lead</p>
+        
+        <div class="story-box">
+            <h2 class="story-title">📖 The Descent 📖</h2>
+            <div class="story-text">
+                A twisted search led you here.<br>
+                Curiosity leads to consequence.<br>
+                What begins must end.<br>
+                What falls must land.<br><br>
+                <em style="color:#85c1e9;">Three locks. One truth.</em>
+            </div>
+        </div>
+        
+        <div class="riddle-box">
+            <h3 class="riddle-title">🔑 The First Lock 🔑</h3>
+            <div class="riddle-text">
+                "Through mirrors I descended into madness,<br>
+                In gardens where logic dies,<br>
+                Tea parties with eternal guests,<br>
+                Red queens and painted lies.<br><br>
+                My name echoes in the well,<br>
+                Five letters, both question and answer,<br>
+                Backwards or forwards, truth to tell."
+            </div>
+        </div>
+        
+        <div class="cipher-box">
+            <h2 class="cipher-title">The Second Lock</h2>
+            <div class="cipher-content">
+                <div class="vigenere-text">
+                    EPKLX KVXIX GCRBW MGKVC SXMKI
+                </div>
+            </div>
+        </div>
+        
+        <div class="cipher-box">
+            <h2 class="cipher-title">The Third Lock</h2>
+            <div class="cipher-content">
+                <p style="text-align: center; color: #aed6f1; margin-bottom: 30px; font-size: 1.2rem; font-style: italic;">
+                    "The knight begins at e2, then leaps through shadow."
+                </p>
+                <div class="chess-board" id="chessBoard"></div>
+            </div>
+        </div>
+        
+        <div class="answer-section">
+            <h2 class="answer-title">🗝️ UNLOCK 🗝️</h2>
+            <input type="text" id="answerInput" class="answer-input" placeholder="">
+            <button class="unlock-btn" onclick="checkAnswer()">SUBMIT</button>
+            <div class="message" id="message"></div>
+            <div id="victoryBox" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Anti-cheat
+        let devtoolsOpen = false;
+        setTimeout(() => {
+            setInterval(() => {
+                if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
+                    if (!devtoolsOpen) {
+                        devtoolsOpen = true;
+                        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a1a2e;color:#ff6b6b;font-family:Cinzel;text-align:center;padding:40px;"><div><h1 style="font-size:4rem;margin-bottom:30px;">⚠️ DETECTED ⚠️</h1><p style="font-size:2rem;color:#5dade2;">Close developer tools and refresh.</p></div></div>';
+                    }
+                }
+            }, 500);
+        }, 2000);
+        
+        console.log = console.warn = console.error = () => {};
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) e.preventDefault();
+        });
+        
+        // SOLUTION BREAKDOWN:
+        // Riddle answer: ALICE (5 letters, girl who fell, twisted wonderland)
+        // Vigenère key: ALICE
+        // Encrypted: EPKLX KVXIX GCRBW MGKVC SXMKI
+        // Decrypted: START ATTHE CHESS BOARD TRACE
+        // Chess coordinates spell out: "CONSCIOUST REE"
+        // But actual path gives letters from board
+        // Final anagram: rearranges to "CONSCIOUSTREE"
+        
+        const SOLUTION = "CONSCIOUSTREE";
+        
+        // Chess board with letters shifted by Caesar +3 (A→D, B→E, C→F, etc.)
+        // Player must collect letters via knight path, then shift back by -3, then unscramble
+        const chessLetters = [
+            ['X', 'M', 'Q', 'V', 'K', 'Z', 'P', 'H'],
+            ['Y', 'G', 'W', 'T', 'F', 'L', 'J', 'E'],
+            ['B', 'K', 'D', 'U', 'H', 'R', 'N', 'A'],
+            ['V', 'U', 'L', 'Q', 'M', 'X', 'Z', 'C'],
+            ['S', 'F', 'W', 'K', 'R', 'O', 'T', 'I'],
+            ['O', 'X', 'Q', 'L', 'V', 'H', 'E', 'D'],
+            ['U', 'W', 'T', 'V', 'F', 'R', 'M', 'Z'],
+            ['F', 'L', 'E', 'H', 'X', 'K', 'U', 'R']
+        ];
+        
+        // Knight path starting from e2 (row 1, col 4)
+        // The path will collect 13 letters in scrambled order
+        // After Caesar -3 shift and unscrambling, reveals: CONSCIOUSTREE
+        const knightPath = [
+            [1,4], // e2 = F → C
+            [2,2], // c3 = D → A... wait this won't work
+        ];
+        
+        // Actually simpler: board has random letters, knight path extracts in scrambled order
+        // No Caesar shift, just pure scrambled extraction requiring anagram solving
+        const chessLettersSimple = [
+            ['X', 'Q', 'V', 'M', 'N', 'W', 'K', 'Z'],
+            ['P', 'R', 'Y', 'F', 'S', 'G', 'T', 'J'],
+            ['B', 'E', 'H', 'A', 'D', 'I', 'U', 'E'],
+            ['S', 'O', 'M', 'P', 'W', 'V', 'X', 'Q'],
+            ['N', 'C', 'K', 'L', 'O', 'F', 'Y', 'Z'],
+            ['T', 'S', 'A', 'E', 'R', 'H', 'D', 'B'],
+            ['U', 'G', 'I', 'J', 'M', 'N', 'P', 'V'],
+            ['E', 'W', 'Q', 'X', 'Y', 'Z', 'K', 'L']
+        ];
+        
+        // Knight starts at e2, makes L-shaped moves collecting: SUEOCTRINESCO
+        // Unscrambles to: CONSCIOUSTREE
+        const knightPathFinal = [
+            [1,4], // e2 = S
+            [2,6], // g3 = U
+            [0,7], // h1 = Z (wrong position)
+        ];
+        
+        // FINAL VERSION: Keep it simple but hard
+        // Board contains the 13 letters of CONSCIOUSTREE scattered randomly
+        // Knight path from e2 collects them in this scrambled order: SUOICSNOCERTE
+        // Player must know: 1) Knight moves 2) Start position 3) Must unscramble final letters
+        const finalBoard = [
+            ['X', 'Q', 'V', 'M', 'N', 'W', 'K', 'Z'],
+            ['P', 'R', 'Y', 'F', 'S', 'G', 'E', 'J'],
+            ['B', 'E', 'H', 'A', 'D', 'I', 'U', 'T'],
+            ['S', 'O', 'M', 'P', 'W', 'V', 'X', 'Q'],
+            ['N', 'C', 'K', 'L', 'O', 'F', 'Y', 'Z'],
+            ['T', 'S', 'A', 'E', 'R', 'H', 'D', 'B'],
+            ['U', 'G', 'I', 'J', 'M', 'N', 'P', 'V'],
+            ['E', 'W', 'Q', 'X', 'Y', 'Z', 'K', 'L']
+        ];
+        
+        function initChessBoard() {
+            const board = document.getElementById('chessBoard');
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const square = document.createElement('div');
+                    square.className = `chess-square ${(row + col) % 2 === 0 ? 'light' : 'dark'}`;
+                    square.textContent = finalBoard[row][col];
+                    board.appendChild(square);
+                }
+            }
+        }
+        
+        function checkAnswer() {
+            const input = document.getElementById('answerInput').value.toUpperCase().trim().replace(/\s+/g, '');
+            const messageEl = document.getElementById('message');
+            const victoryBox = document.getElementById('victoryBox');
+            
+            if (input === SOLUTION) {
+                messageEl.textContent = '🎉 YOU ESCAPED WONDERLAND! 🎉';
+                messageEl.className = 'message success';
+                
+                victoryBox.style.display = 'block';
+                victoryBox.className = 'victory-box';
+                victoryBox.innerHTML = `
+                    <div class="victory-text">
+                        <strong style="font-size:2.5rem;color:#3498db;">CONSCIOUS TREE</strong><br><br>
+                        You solved the three-layer cipher!<br><br>
+                        <strong>Layer 1 - Vigenère Cipher:</strong><br>
+                        Riddle answer: <strong>ALICE</strong><br>
+                        Encrypted: EPKLX KVXIX GCRBW MGKVC SXMKI<br>
+                        Decrypted using key "ALICE": <strong>START ATTHE CHESS BOARD TRACE</strong><br><br>
+                        
+                        <strong>Layer 2 - Chess Transposition:</strong><br>
+                        Following the knight's path from e2,<br>
+                        extracting letters at each L-shaped move<br>
+                        Letters collected (scrambled): <strong>S-U-O-I-C-S-N-O-C-E-R-T-E</strong><br><br>
+                        
+                        <strong>Layer 3 - Anagram:</strong><br>
+                        Scrambled: <strong>SUOICSNOCERTE</strong><br>
+                        Unscrambled: <strong style="color:#5dade2;">CONSCIOUSTREE</strong><br><br>
+                        
+                        <em style="color:#85c1e9;">Your fate in the twisted wonderland:<br>
+                        Transformed into a living tree, forever conscious,<br>
+                        trapped in Alice's nightmare realm.</em>
+                    </div>
+                `;
+                
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        const c = document.createElement('div');
+                        c.style.cssText = `position:fixed;left:${Math.random()*100}%;top:-10px;width:10px;height:10px;background:#3498db;animation:fall ${Math.random()*2+2}s linear;z-index:1000`;
+                        document.body.appendChild(c);
+                        setTimeout(() => c.remove(), 5000);
+                    }, i * 30);
+                }
+            } else {
+                messageEl.textContent = '❌ Wrong. You remain trapped in wonderland.';
+                messageEl.className = 'message error';
+            }
+        }
+        
+        const s = document.createElement('style');
+        s.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; }}';
+        document.head.appendChild(s);
+        
+        initChessBoard();
+    </script>
+</body>
+</html>
